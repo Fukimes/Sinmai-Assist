@@ -13,6 +13,7 @@ public class MainGUI
         ChartController,
         DummyLogin,
         UserData,
+        Character,
         Graphic,
         Debug
     }
@@ -69,6 +70,7 @@ public class MainGUI
         else if (_toolbar == Toolbar.UserData) UserDataPanel.OnGUI();
         else if (_toolbar == Toolbar.Graphic) GraphicPanel.OnGUI();
         else if (_toolbar == Toolbar.Debug) DebugPanel.OnGUI();
+        else if (_toolbar == Toolbar.Character) CharacterPanel.OnGUI();
         else DisablePanel();
         GUILayout.EndVertical();
         UnityEngine.GUI.DragWindow();

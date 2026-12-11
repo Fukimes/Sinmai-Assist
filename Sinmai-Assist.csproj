@@ -353,6 +353,7 @@
     <Compile Include="Fix\SkipSpecialNumCheck.cs" />
     <Compile Include="Fix\SkipVersionCheck.cs" />
     <Compile Include="GUI\AutoPlayPanel.cs" />
+    <Compile Include="GUI\CharacterPanel.cs" />
     <Compile Include="GUI\ChartControllerPanel.cs" />
     <Compile Include="GUI\DebugPanel.cs" />
     <Compile Include="GUI\DummyLoginPanel.cs" />

@@ -5,11 +5,27 @@ using MelonLoader;
 using System;
 using System.Reflection;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
 namespace SinmaiAssist.Common;
 
 public class SinglePlayer
 {
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(Monitor.TapCEffect), "SetUpParticle", typeof(int))]
+    public static void FixHanabiSize(int monitorIndex, Fx.FX_Mai2_Note_Color ____particleControler)
+    {
+        if (monitorIndex != 0 || ____particleControler == null)
+        {
+            return;
+        }
+
+        foreach (var renderer in ____particleControler.GetComponentsInChildren<ParticleSystemRenderer>(true))
+        {
+            renderer.maxParticleSize = 1f;
+        }
+    }
+
     [HarmonyPrefix]
     [HarmonyPatch(typeof(GameMainObject), "Start")]
     public static bool TurnOffRightMonitor(GameMainObject __instance)

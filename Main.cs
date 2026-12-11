@@ -1,10 +1,6 @@
-﻿using MAI2System;
+﻿using HarmonyLib;
+using MAI2System;
 using MelonLoader;
-using System;
-using System.Collections;
-using System.IO;
-using System.Reflection;
-using HarmonyLib;
 using SinmaiAssist.Attributes;
 using SinmaiAssist.Cheat;
 using SinmaiAssist.Common;
@@ -12,6 +8,11 @@ using SinmaiAssist.Config;
 using SinmaiAssist.Fix;
 using SinmaiAssist.GUI;
 using SinmaiAssist.Utils;
+using System;
+using System.Collections;
+using System.IO;
+using System.Reflection;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using Path = System.IO.Path;
 
@@ -21,7 +22,7 @@ namespace SinmaiAssist
     {
         public const string Name = "Sinmai-Assist";
         public const string Description = "SlimMod Melon Version For Sinmai";
-        public const string Author = "WYH2004 (Slim) & Error063";
+        public const string Author = "WYH2004 (Slim) & Error063 & Fukimes";
         public const string Company = "Wahleak Technology()";
         public const string Version = "1.0.0";
         public const string DownloadLink = null;
@@ -38,9 +39,13 @@ namespace SinmaiAssist
         public static string GameID = "Unknown";
         public static uint GameVersion = 00000;
 
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool SetConsoleOutputCP(uint wCodePageID);
+
         public override void OnInitializeMelon()
         {
-            if(!Directory.Exists($"./{BuildInfo.Name}")) Directory.CreateDirectory($"./{BuildInfo.Name}");
+            SinmaiAssist.SetConsoleOutputCP(65001U);
+            if (!Directory.Exists($"./{BuildInfo.Name}")) Directory.CreateDirectory($"./{BuildInfo.Name}");
             
             // 初始化UnityLogger
             if(File.Exists($"./{BuildInfo.Name}/Unity.log"))  File.Delete($"{BuildInfo.Name}/Unity.log"); 
